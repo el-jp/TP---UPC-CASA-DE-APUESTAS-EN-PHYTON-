@@ -1,0 +1,145 @@
+import random
+
+def RegistrarJugador():
+    print("\t\n | Registro de Jugador |")
+    Nombre = input(" + Ingrese su nombre -> ")
+    Apellido = input(" + Ingrese su apellido paterno -> ")
+    
+    while True:
+        try:
+            Edad = int(input(" + Ingrese su edad -> "))
+            if Edad < 18:
+                raise ValueError("La edad debe ser mayor o igual a 18 años")
+            break
+        except ValueError as MensajeError:
+            print(MensajeError)
+    
+    Saldo = float(input(" + Ingrese su saldo inicial -> "))
+    Jugador = {
+        "Nombre": Nombre,
+        "Apellido": Apellido,
+        "Edad": Edad,
+        "Saldo": Saldo
+    }
+    
+    return Jugador
+
+def JugarRuleta(Jugador):
+    print("\n\t-------------------------------")
+    print("\t   ~@@@ Juego de Ruleta @@@~ ")
+    print("\t-------------------------------")
+    while True:
+        try:
+            Apuesta = float(input(" + ¿Cuánto desea apostar? "))
+            if Apuesta <= 0:
+                raise ValueError("La apuesta debe ser mayor que 0")
+            if Apuesta > Jugador["Saldo"]:
+                raise ValueError("El monto apostado no puede ser mayor que su saldo disponible")
+            break
+        except ValueError as MensajeError:
+            print(MensajeError)
+
+    #Ruleta
+    Numero = random.randint(1, 36)
+    print(f"\n >>> Número de la ruleta: {Numero}")
+    
+    if Numero % 2 == 0:  # Si el número es par, el jugador gana el doble
+        Ganancia = Apuesta * 2
+        Jugador["Saldo"] += Ganancia
+        Resultado = "Ganó"
+    else:  # Si es impar, el jugador pierde
+        Jugador["Saldo"] -= Apuesta
+        Ganancia = 0
+        Resultado = "Perdió"
+
+    # Registrar el historial
+    Historial = {
+        "Juego": "Ruleta",
+        "MontoApostado": Apuesta,
+        "Resultado": Numero,
+        "Ganancia": Ganancia,
+        "SaldoFinal": Jugador["Saldo"]
+    }
+    
+    print(f" - ¡{Resultado}! Su saldo final es: {Jugador['Saldo']} - ")
+    return Historial
+
+def JugarDados(Jugador):
+    print("\n\t-------------------------------")
+    print("\t   ~@@@ Juego de Dados @@@~ ")
+    print("\t-------------------------------")
+    while True:
+        try:
+            Apuesta = float(input(" + ¿Cuánto desea apostar? "))
+            if Apuesta <= 0:
+                raise ValueError("La apuesta debe ser mayor que 0")
+            if Apuesta > Jugador["Saldo"]:
+                raise ValueError("El monto apostado no puede ser mayor que su saldo disponible")
+            break
+        except ValueError as MensajeError:
+            print(MensajeError)
+
+    #Dados
+    Dado1 = random.randint(1, 6)
+    Dado2 = random.randint(1, 6)
+    SumaDados = Dado1 + Dado2
+    print(f"\n >>> Tirada de los dados: {Dado1} y {Dado2} (Suma: {SumaDados})")
+    
+    if SumaDados >= 7:  # Si la suma es mayor o igual a 7, el jugador gana el doble
+        Ganancia = Apuesta * 2
+        Jugador["Saldo"] += Ganancia
+        Resultado = "Ganó"
+    else:  # Si la suma es menor a 7, el jugador pierde
+        Jugador["Saldo"] -= Apuesta
+        Ganancia = 0
+        Resultado = "Perdió"
+
+    # Registrar el historial
+    Historial = {
+        "Juego": "Dados",
+        "MontoApostado": Apuesta,
+        "Resultado": SumaDados,
+        "Ganancia": Ganancia,
+        "SaldoFinal": Jugador["Saldo"]
+    }
+    
+    print(f" - ¡{Resultado}! Su saldo final es: {Jugador['Saldo']} - ")
+    return Historial
+
+def MostrarMenu():
+    print("\n\t --- > GUARIDA DE LAS JIJAS < ---")
+    print("\t1. Apostar en Ruleta")
+    print("\t2. Apostar en Dados")
+    print("\t3. Consultar saldo")
+    print("\t4. Salir")
+    print("\t----------------------------------")
+
+def Juego():
+    Jugador = RegistrarJugador()
+    HistorialApuestas = []
+    
+    while True:
+        MostrarMenu()
+        Opcion = input("Seleccione una opción: ")
+        
+        if Opcion == "1":
+            Historial = JugarRuleta(Jugador)
+            HistorialApuestas.append(Historial)
+        elif Opcion == "2":
+            Historial = JugarDados(Jugador)
+            HistorialApuestas.append(Historial)
+        elif Opcion == "3":
+            print(f"\nSaldo actual: {Jugador['Saldo']}")
+        elif Opcion == "4":
+            print("Gracias por jugar.")
+            break
+        else:
+            print("Opción no válida. Intente nuevamente.")
+
+        # Mostrar el historial de apuestas
+        print("\nHistorial de apuestas:")
+        for Apuesta in HistorialApuestas:
+            print(Apuesta)
+
+if __name__ == "__main__":
+    Juego()
