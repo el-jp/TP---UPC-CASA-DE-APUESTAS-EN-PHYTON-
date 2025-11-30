@@ -1,0 +1,78 @@
+classDiagram
+
+class DireccionPersona {
+    - Pais : string
+    - Ciudad : string
+    - Direccion : string
+    + getPais()
+    + getCiudad()
+    + getDireccion()
+    + setPais(NuevoPais : string)
+    + setCiudad(NuevaCiudad : string)
+    + setDireccion(NuevaDireccion : string)
+    + __str__() : string
+}
+
+class Persona {
+    - Nombres : string
+    - Apellidos : string
+    - TipoDocumento : string
+    - Documento : string
+    - FechaNacimiento : string
+    - Sexo : string
+    - Direccion : DireccionPersona
+    + getNombres()
+    + getApellidos()
+    + getTipoDocumento()
+    + getDocumento()
+    + getFechaNacimiento()
+    + getSexo()
+    + getDireccion()
+    + setNombres(NuevosNombre : string)
+    + setApellidos(NuevosApellidos : string)
+    + setDocumento(NuevoDocumento : string)
+    + setFechaNacimiento(NuevaFechaNacimiento : string)
+    + setSexo(NuevoSexo : string)
+    + setDireccion(NuevaDireccion : string)
+}
+
+class Jugador {
+    <<abstract>>
+    - Celular : string
+    - Correo : string
+    - Saldo : float
+    + getCelular()
+    + getCorreo()
+    + getSaldo()
+    + setCelular(NuevoCelular : string)
+    + setCorreo(NuevoCorreo : string)
+    + setSaldo(NuevoSaldo : float)
+    + InfoJugador() : void*
+}
+
+class CasaDeApuestas {
+    - NombreCasaDeApuestas : string
+    - Historial : List<dict>
+    + getHistorial()
+    + setHistorial(NuevoHistorial: list)
+    + Recargar(MontoRecarga) : void
+    + Retirar(MontoARetirar) : void
+    + InfoJugador() : void
+}
+
+class Ruleta {
+    + JugarRuleta(CAJugador) : dict
+}
+
+class Dados {
+    + JugarDados(CAJugador) : dict
+}
+
+Persona <|-- Jugador
+Jugador <|-- CasaDeApuestas
+Persona "1" o-- "0..1" DireccionPersona : Tiene
+CasaDeApuestas "1" o-- "*" Ruleta : Usa
+CasaDeApuestas "1" o-- "*" Dados : Usa
+CasaDeApuestas --> DireccionPersona : Contiene
+Ruleta --> CasaDeApuestas : Interactúa
+Dados --> CasaDeApuestas : Interactúa
